@@ -53,7 +53,7 @@ export function Industries() {
                       return (
                         <a
                           key={id}
-                          href={`#${id}`}
+                          href={`/solutions#${id}`}
                           data-cursor="grow"
                           className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
                         >

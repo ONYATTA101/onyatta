@@ -431,7 +431,7 @@ export function EvolabsCaseStudy() {
             <PillButton href="/contact">{closing.ctaButton}</PillButton>
           </div>
           <p className="mt-8">
-            <Link href="/#work" className="link-underline text-sm text-white/50 transition hover:text-white/80">
+            <Link href="/work" className="link-underline text-sm text-white/50 transition hover:text-white/80">
               ← Back to work
             </Link>
           </p>
