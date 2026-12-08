@@ -60,7 +60,7 @@ export function Hero() {
             transition={{ delay: 0.4 }}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <PillButton href="#solutions">Explore Solutions</PillButton>
+            <PillButton href="/solutions">Explore Solutions</PillButton>
             <PillButton href="/about" variant="ghost">
               Learn About Me
             </PillButton>

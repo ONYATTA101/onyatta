@@ -2,55 +2,26 @@
 
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 import { company, navItems } from '@/data/content'
 import clsx from 'clsx'
 
+function activeNavId(pathname: string) {
+  if (pathname === '/') return 'home'
+  const match = navItems.find(
+    (item) => item.href !== '/' && (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+  )
+  return match?.id ?? ''
+}
+
 export function Navbar() {
   const pathname = usePathname()
-  const router = useRouter()
-  const [active, setActive] = useState(pathname === '/about' ? 'about' : 'home')
+  const active = activeNavId(pathname)
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 40))
-
-  useEffect(() => {
-    if (pathname === '/about') {
-      setActive('about')
-      return
-    }
-    if (pathname === '/contact') {
-      setActive('contact')
-      return
-    }
-
-    const onSection = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail
-      if (id) setActive(id)
-    }
-    window.addEventListener('sectionchange', onSection)
-    return () => window.removeEventListener('sectionchange', onSection)
-  }, [pathname])
-
-  const onNav = (item: (typeof navItems)[number]) => {
-    setActive(item.id)
-
-    if (item.href === '/about' || item.href === '/contact' || item.href === '/') {
-      router.push(item.href)
-      return
-    }
-
-    const hash = item.href.includes('#') ? item.href.split('#')[1] : item.id
-
-    if (pathname !== '/') {
-      router.push(`/#${hash}`)
-      return
-    }
-
-    document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
-  }
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-4">
@@ -66,7 +37,6 @@ export function Navbar() {
         <Link
           href="/"
           data-cursor="grow"
-          onClick={() => setActive('home')}
           className="shrink-0 rounded-full px-4 py-2 font-display text-xs tracking-[0.2em] text-white uppercase"
         >
           {company.name}
@@ -74,11 +44,10 @@ export function Navbar() {
         {navItems.map((item) => {
           const isActive = active === item.id
           return (
-            <button
+            <Link
               key={item.id}
-              type="button"
+              href={item.href}
               data-cursor="grow"
-              onClick={() => onNav(item)}
               className="group relative shrink-0 overflow-hidden rounded-full px-3.5 py-2 text-xs tracking-wide text-[#FFEB3B] sm:text-sm"
             >
               {isActive && (
@@ -99,7 +68,7 @@ export function Navbar() {
               >
                 {item.label}
               </span>
-            </button>
+            </Link>
           )
         })}
       </motion.nav>

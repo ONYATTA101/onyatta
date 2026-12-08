@@ -36,9 +36,9 @@ export const socialLinks = [
 
 export const navItems = [
   { id: 'home', label: 'Home', href: '/' },
-  { id: 'solutions', label: 'Solutions', href: '/#solutions' },
-  { id: 'work', label: 'Work', href: '/#work' },
-  { id: 'industries', label: 'Industries', href: '/#industries' },
+  { id: 'solutions', label: 'Solutions', href: '/solutions' },
+  { id: 'work', label: 'Work', href: '/work' },
+  { id: 'industries', label: 'Industries', href: '/industries' },
   { id: 'about', label: 'About', href: '/about' },
   { id: 'contact', label: 'Contact', href: '/contact' },
 ] as const
