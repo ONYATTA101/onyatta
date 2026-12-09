@@ -30,14 +30,14 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 24, delay: 0.15 }}
         className={clsx(
-          'pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/10 px-2 py-2 backdrop-blur-2xl',
+          'font-script pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/10 px-2 py-1.5 text-lg backdrop-blur-2xl sm:text-xl',
           scrolled ? 'bg-white/[0.06] shadow-[0_10px_40px_rgba(0,0,0,0.45)]' : 'bg-white/[0.03]',
         )}
       >
         <Link
           href="/"
           data-cursor="grow"
-          className="shrink-0 rounded-full px-4 py-2 font-display text-xs tracking-[0.2em] text-white uppercase"
+          className="shrink-0 rounded-full px-4 py-1 text-white"
         >
           {company.name}
         </Link>
@@ -48,7 +48,7 @@ export function Navbar() {
               key={item.id}
               href={item.href}
               data-cursor="grow"
-              className="group relative shrink-0 overflow-hidden rounded-full px-3.5 py-2 text-xs tracking-wide text-[#FFEB3B] sm:text-sm"
+              className="group relative shrink-0 overflow-hidden rounded-full px-3.5 py-1 text-[#FFEB3B]"
             >
               {isActive && (
                 <motion.span

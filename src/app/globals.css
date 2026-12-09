@@ -241,6 +241,11 @@ body.has-custom-cursor * {
   -webkit-backdrop-filter: blur(24px);
 }
 
+.font-script {
+  font-family: var(--font-script), cursive;
+  font-weight: 700;
+}
+
 .hero-script {
   font-family: var(--font-script), cursive;
   font-weight: 700;
