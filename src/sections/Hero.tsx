@@ -29,8 +29,8 @@ export function Hero() {
         my.set(0)
       }}
     >
-      <div className="full-bleed grid w-full items-center gap-[clamp(1rem,2vw,1.75rem)] lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="relative z-10">
+      <div className="full-bleed grid w-full items-center gap-[clamp(1rem,2vw,1.75rem)] lg:grid-cols-[minmax(0,1fr)_minmax(8.5rem,15rem)]">
+        <div className="relative z-10 min-w-0">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -42,7 +42,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 28, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display max-w-[14ch] text-[clamp(2.55rem,5.6vw,5.4rem)] leading-[0.96] font-semibold tracking-tight"
+            className="font-display w-full text-[clamp(2rem,4.15vw,4.7rem)] leading-[0.98] font-semibold tracking-tight"
           >
             Software for websites, automation, and usable data.
           </motion.h1>
@@ -50,10 +50,10 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="measure mt-8 text-body-fluid leading-relaxed text-[#B3B3B3]"
+            className="mt-8 max-w-[48rem] text-body-fluid leading-relaxed text-[#B3B3B3]"
           >
             Built for operations, retail, and service firms. {company.name} makes the
-            website, the automation, and the record the business decides from.
+            automation and the record the business decides from.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -70,7 +70,7 @@ export function Hero() {
 
         <motion.div
           style={{ rotateX, rotateY, transformPerspective: 1000 }}
-          className="relative mx-auto w-[min(44vw,48vh,400px)] max-w-full"
+          className="relative mx-auto w-[min(52vw,220px)] max-w-full lg:w-full"
         >
           <motion.div
             style={{ x: shiftX, y: shiftY }}
