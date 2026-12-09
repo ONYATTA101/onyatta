@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { projects } from '@/data/content'
 import { PillButton } from '@/components/PillButton'
 import { RevealTitle } from '@/components/RevealTitle'
 
@@ -98,8 +97,6 @@ const audiences = [
     copy: 'Creators, executives, and professionals looking for personal websites, custom tools, and daily workflow automation.',
   },
 ] as const
-
-const evolabs = projects.find((project) => project.id === 'evolabs')
 
 function IndexRow({
   index,
@@ -204,33 +201,6 @@ export function HomeIndex() {
               </PillButton>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="pad-x py-[clamp(2rem,6vh,3.5rem)]">
-        <div className="full-bleed">
-          <div className="mb-8 measure">
-            <p className="text-eyebrow mb-3 text-sm tracking-[0.24em] uppercase">Selected work</p>
-            <RevealTitle>In production.</RevealTitle>
-          </div>
-          {evolabs ? (
-            <div className="border-b border-white/10">
-              <IndexRow
-                index="01"
-                title={evolabs.title}
-                copy="A production marketing site for a technology brand, shipped with its own motion system."
-                href={evolabs.caseStudyUrl}
-                aside="Web & Software"
-              />
-            </div>
-          ) : null}
-          <p className="mt-6 max-w-[62ch] text-sm leading-relaxed text-[#B3B3B3]">
-            Other studies on the{' '}
-            <Link href="/work" className="text-white underline decoration-white/25 underline-offset-4 hover:decoration-white">
-              work page
-            </Link>{' '}
-            are marked as concept work.
-          </p>
         </div>
       </section>
 
