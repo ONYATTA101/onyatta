@@ -1,31 +1,71 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { industries, projects } from '@/data/content'
+import { useState } from 'react'
+import { projects } from '@/data/content'
 import { PillButton } from '@/components/PillButton'
 import { RevealTitle } from '@/components/RevealTitle'
 
-const offers = [
+const bottlenecks = [
   {
-    title: 'Business websites',
-    copy: 'Sites that capture demand and show what visitors actually do.',
-    href: '/solutions#business-websites',
+    id: 'build',
+    index: '01',
+    label: 'Get online & build',
+    prompt: 'I need a website, app, or custom software',
+    headline: 'Websites, custom software, and system design',
+    deliverables: [
+      'High-converting websites',
+      'Web and mobile apps',
+      'Custom internal tools',
+      'UI and system design',
+    ],
+    outcome: 'Launch with digital products engineered around how the work actually runs.',
+    cta: 'Start a build',
   },
   {
-    title: 'Automation and integration',
-    copy: 'Connect the tools the team already uses and remove manual handoffs.',
-    href: '/solutions#digital-automation',
+    id: 'automate',
+    index: '02',
+    label: 'Automate operations',
+    prompt: 'My team is drowning in manual work and messy data',
+    headline: 'Business automation, AI, and ERP assistance',
+    deliverables: [
+      'Workflow automation',
+      'Custom AI agents',
+      'ERP setup and integration',
+      'Automated reporting',
+    ],
+    outcome: 'Take repetitive admin off the team and connect departments to one record.',
+    cta: 'Automate my business',
   },
   {
-    title: 'AI integration',
-    copy: 'Decision support from the company’s own data, inside the daily workflow.',
-    href: '/solutions#ai-integration',
+    id: 'infrastructure',
+    index: '03',
+    label: 'Fix tech & networks',
+    prompt: 'My office infrastructure or IT setup feels broken',
+    headline: 'Networking setup and technical consultancy',
+    deliverables: [
+      'Office and home network setup',
+      'Server and cloud architecture',
+      'IT audits and strategy',
+      'Hardware and system advisory',
+    ],
+    outcome: 'Replace slow connections and fragmented tools with infrastructure you can trust.',
+    cta: 'Book a consult',
   },
   {
-    title: 'Data capture',
-    copy: 'Turn site and operations activity into something a leader can read.',
-    href: '/solutions#data-capture',
+    id: 'personal',
+    index: '04',
+    label: 'Personal productivity',
+    prompt: 'I want to automate my personal workflow and daily tasks',
+    headline: 'Personal workflow and life automation',
+    deliverables: [
+      'Personal AI assistants',
+      'Inbox and calendar automation',
+      'Expense and task flows',
+      'Custom personal dashboards',
+    ],
+    outcome: 'Take the routine digital work, research, and scheduling off your week.',
+    cta: 'Automate my workflow',
   },
 ] as const
 
@@ -45,6 +85,17 @@ const process = [
   {
     title: 'Support',
     copy: 'Keep it running and change it as the business changes.',
+  },
+] as const
+
+const audiences = [
+  {
+    title: 'For businesses and teams',
+    copy: 'Startups, retail, logistics, and service firms scaling their software, ERP, AI, and network infrastructure.',
+  },
+  {
+    title: 'For founders and individuals',
+    copy: 'Creators, executives, and professionals looking for personal websites, custom tools, and daily workflow automation.',
   },
 ] as const
 
@@ -83,11 +134,7 @@ function IndexRow({
   }
 
   return (
-    <Link
-      href={href}
-      data-cursor="grow"
-      className="group relative block border-t border-white/10"
-    >
+    <Link href={href} data-cursor="grow" className="group relative block border-t border-white/10">
       <span className="absolute inset-0 origin-left scale-x-0 bg-white/[0.03] transition-transform duration-500 group-hover:scale-x-100" />
       {body}
     </Link>
@@ -95,32 +142,68 @@ function IndexRow({
 }
 
 export function HomeIndex() {
+  const [activeId, setActiveId] = useState<(typeof bottlenecks)[number]['id']>('build')
+  const active = bottlenecks.find((item) => item.id === activeId) ?? bottlenecks[0]
+
   return (
     <div className="relative z-10">
       <section className="pad-x pt-[clamp(2.5rem,7vh,4.5rem)] pb-[clamp(2rem,6vh,3.5rem)]">
         <div className="full-bleed">
-          <div className="mb-8 measure">
-            <p className="text-eyebrow mb-3 text-sm tracking-[0.24em] uppercase">What we do</p>
-            <RevealTitle>Four ways the work shows up.</RevealTitle>
+          <div className="mb-8 max-w-[40rem]">
+            <p className="text-eyebrow mb-3 text-sm tracking-[0.24em] uppercase">Solve your bottleneck</p>
+            <RevealTitle>What’s slowing you down right now?</RevealTitle>
           </div>
-          {offers.map((offer, i) => (
-            <motion.div
-              key={offer.href}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-5%' }}
-              transition={{ delay: i * 0.04, duration: 0.4 }}
-              className={i === offers.length - 1 ? 'border-b border-white/10' : undefined}
-            >
-              <IndexRow
-                index={`0${i + 1}`}
-                title={offer.title}
-                copy={offer.copy}
-                href={offer.href}
-                aside="Solutions"
-              />
-            </motion.div>
-          ))}
+
+          <div className="flex flex-wrap gap-3" role="tablist" aria-label="Bottlenecks">
+            {bottlenecks.map((item) => {
+              const selected = item.id === active.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  id={`bottleneck-tab-${item.id}`}
+                  aria-selected={selected}
+                  aria-controls="bottleneck-panel"
+                  onClick={() => setActiveId(item.id)}
+                  className={
+                    selected
+                      ? 'rounded-full border border-[#d4af37] bg-[#d4af37] px-4 py-2 text-sm text-[#0a0a0a]'
+                      : 'rounded-full border border-white/15 px-4 py-2 text-sm text-white/75 transition hover:border-white/30 hover:text-white'
+                  }
+                >
+                  <span className="mr-2 font-display text-xs tracking-[0.16em]">{item.index}</span>
+                  {item.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <div
+            id="bottleneck-panel"
+            role="tabpanel"
+            aria-labelledby={`bottleneck-tab-${active.id}`}
+            className="mt-8"
+          >
+            <p className="font-display text-xs tracking-[0.2em] text-white/30">{active.index}</p>
+            <h3 className="font-display mt-2 max-w-[28ch] text-2xl font-medium text-white sm:text-3xl">
+              {active.headline}
+            </h3>
+            <p className="mt-3 max-w-[52ch] text-sm text-[#B3B3B3]">{active.prompt}</p>
+            <ul className="mt-6 max-w-[40rem] border-b border-white/10">
+              {active.deliverables.map((item) => (
+                <li key={item} className="border-t border-white/10 py-3 text-sm text-white/80">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-[52ch] text-body-fluid leading-relaxed text-[#B3B3B3]">{active.outcome}</p>
+            <div className="mt-8">
+              <PillButton href="/contact" variant="gold">
+                {active.cta}
+              </PillButton>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -137,7 +220,7 @@ export function HomeIndex() {
                 title={evolabs.title}
                 copy="A production marketing site for a technology brand, shipped with its own motion system."
                 href={evolabs.caseStudyUrl}
-                aside="Production"
+                aside="Web & Software"
               />
             </div>
           ) : null}
@@ -154,22 +237,17 @@ export function HomeIndex() {
       <section className="pad-x py-[clamp(2rem,6vh,3.5rem)]">
         <div className="full-bleed">
           <div className="mb-8 measure">
-            <p className="text-eyebrow mb-3 text-sm tracking-[0.24em] uppercase">Industries</p>
-            <RevealTitle>Where the work applies.</RevealTitle>
+            <p className="text-eyebrow mb-3 text-sm tracking-[0.24em] uppercase">Who we help</p>
+            <RevealTitle>Businesses, and the people running them.</RevealTitle>
           </div>
-          <ul className="flex flex-wrap gap-x-8 gap-y-4">
-            {industries.map((industry) => (
-              <li key={industry.name}>
-                <Link
-                  href="/industries"
-                  data-cursor="grow"
-                  className="font-display text-lg text-white underline decoration-white/20 underline-offset-[6px] transition hover:decoration-[#FFEB3B] sm:text-xl"
-                >
-                  {industry.name}
-                </Link>
-              </li>
+          <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+            {audiences.map((audience) => (
+              <div key={audience.title} className="max-w-[42ch]">
+                <h3 className="font-display text-xl text-white sm:text-2xl">{audience.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#B3B3B3]">{audience.copy}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -192,10 +270,12 @@ export function HomeIndex() {
           <p className="text-eyebrow mb-3 text-sm tracking-[0.24em] uppercase">Contact</p>
           <RevealTitle>Tell us what you want to run better.</RevealTitle>
           <p className="mt-4 text-body-fluid leading-relaxed text-[#B3B3B3]">
-            A website, an automation, or a data problem is enough to begin.
+            You don’t need to know the exact tech—just bring us the bottleneck.
           </p>
           <div className="mt-8">
-            <PillButton href="/contact">Start a project</PillButton>
+            <PillButton href="/contact" variant="gold">
+              Tell us your bottleneck
+            </PillButton>
           </div>
         </div>
       </section>
