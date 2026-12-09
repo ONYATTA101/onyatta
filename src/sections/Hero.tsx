@@ -9,13 +9,15 @@ export function Hero() {
     <section id="home" className="relative z-10 min-h-[100svh] overflow-hidden bg-black">
       <Image
         src="/hero/onyatta-world.jpg"
-        alt="A glass ONYATTA mark above a gold world map"
-        fill
+        alt="A gold globe and world map on a dark stage"
+        width={1024}
+        height={384}
         priority
+        unoptimized
         sizes="100vw"
-        className="object-cover object-[68%_center]"
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-auto w-full -translate-y-1/2"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/72 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black from-10% via-black/45 via-42% to-transparent" />
 
       <div className="relative z-10 flex min-h-[100svh] items-center pad-x py-[clamp(5.5rem,12vh,7rem)]">
         <div className="full-bleed w-full">
