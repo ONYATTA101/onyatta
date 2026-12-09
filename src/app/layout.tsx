@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Caveat, Inter, Space_Grotesk } from 'next/font/google'
 import { SiteShell } from '@/components/SiteShell'
 import './globals.css'
 
@@ -15,6 +15,13 @@ const display = Space_Grotesk({
   display: 'swap',
 })
 
+const script = Caveat({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-script',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'ONYATTA — Digital Products & Enterprise Software',
   description:
@@ -23,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${script.variable} h-full antialiased`}>
       <body className="min-h-full bg-black text-white">
         <SiteShell>{children}</SiteShell>
       </body>

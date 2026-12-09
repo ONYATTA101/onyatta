@@ -241,6 +241,17 @@ body.has-custom-cursor * {
   -webkit-backdrop-filter: blur(24px);
 }
 
+.hero-script {
+  font-family: var(--font-script), cursive;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 5.5vw, 5rem);
+  line-height: 1.05;
+  background: linear-gradient(105deg, #f5d77f 0%, #d4af37 52%, #aa8220 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .text-lume {
   background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 40%, #9a9a9a 100%);
   -webkit-background-clip: text;

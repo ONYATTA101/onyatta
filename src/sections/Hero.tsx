@@ -30,26 +30,19 @@ export function Hero() {
     >
       <div className="full-bleed grid w-full items-center gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,26rem)]">
         <div className="relative z-10 min-w-0">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-eyebrow mb-5 text-sm tracking-[0.22em] uppercase"
-          >
-            Systems • Automation • Infrastructure
-          </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 28, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display w-full text-[clamp(2rem,3.5vw,4.15rem)] leading-[0.98] font-semibold tracking-tight"
+            className="hero-script w-full"
           >
-            We build, automate, and connect the systems you rely on.
+            We build, automate, and connect what slows you down.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="mt-8 max-w-[46rem] text-body-fluid leading-relaxed text-[#B3B3B3]"
+            className="mt-6 max-w-[46rem] text-body-fluid leading-relaxed text-[#B3B3B3]"
           >
             From custom websites, software, and AI workflows to ERP setups and physical
             networking—ONYATTA turns daily bottlenecks into effortless operations for
