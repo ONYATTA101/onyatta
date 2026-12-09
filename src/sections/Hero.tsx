@@ -42,9 +42,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 28, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-hero leading-[0.95] font-semibold tracking-tight"
+            className="font-display max-w-[14ch] text-[clamp(2.55rem,5.6vw,5.4rem)] leading-[0.96] font-semibold tracking-tight"
           >
-            <span className="text-lume">{company.name}</span>
+            Software for websites, automation, and usable data.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
@@ -52,7 +52,8 @@ export function Hero() {
             transition={{ delay: 0.25 }}
             className="measure mt-8 text-body-fluid leading-relaxed text-[#B3B3B3]"
           >
-            {company.pitch}
+            Built for operations, retail, and service firms. {company.name} makes the
+            website, the automation, and the record the business decides from.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -60,9 +61,9 @@ export function Hero() {
             transition={{ delay: 0.4 }}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <PillButton href="/solutions">Explore Solutions</PillButton>
-            <PillButton href="/about" variant="ghost">
-              Learn About Me
+            <PillButton href="/solutions">Explore solutions</PillButton>
+            <PillButton href="/contact" variant="ghost">
+              Start a project
             </PillButton>
           </motion.div>
         </div>
