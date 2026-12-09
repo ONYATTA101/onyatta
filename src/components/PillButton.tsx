@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 type Props = {
   children: ReactNode
   href?: string
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'gold' | 'quiet'
   className?: string
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
@@ -30,6 +30,8 @@ export function PillButton({
     variant === 'primary' && 'border border-white/15 text-[#FFEB3B]',
     variant === 'secondary' && 'border border-white/20 bg-white/[0.04] text-[#FFEB3B]',
     variant === 'ghost' && 'border border-white/10 text-[#FFEB3B]',
+    variant === 'gold' && 'border border-[#d4af37] bg-[#d4af37] text-[#0a0a0a]',
+    variant === 'quiet' && 'border border-white/15 bg-transparent text-white',
     className,
   )
 
@@ -38,15 +40,25 @@ export function PillButton({
       <span
         className={clsx(
           'absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100',
-          variant === 'primary' ? 'bg-white' : variant === 'secondary' ? 'bg-white/15' : 'bg-white/10',
+          variant === 'gold'
+            ? 'bg-[#f0e2a4]'
+            : variant === 'primary'
+              ? 'bg-white'
+              : variant === 'secondary'
+                ? 'bg-white/15'
+                : 'bg-white/10',
         )}
       />
       <span
         className={clsx(
           'relative z-10 transition-colors duration-300',
-          variant === 'primary'
-            ? 'group-hover:text-[#0a0a0a]'
-            : 'group-hover:text-[#FFF176]',
+          variant === 'gold'
+            ? 'text-[#0a0a0a]'
+            : variant === 'quiet'
+              ? 'text-white'
+              : variant === 'primary'
+                ? 'group-hover:text-[#0a0a0a]'
+                : 'group-hover:text-[#FFF176]',
         )}
       >
         {children}
